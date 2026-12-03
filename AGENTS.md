@@ -133,8 +133,9 @@ action).
 - **`role: CastRole?`** — the casting tier: `lead`, `supporting`, `guest`,
   `narrator`, `costar`, `underfive`, `background`. Raw values are the wire
   format. Decoding is strict, like `gender`: an unknown value fails with
-  `CastParseError.invalidRole(index:value:)`. `isMajor` is true for the first
-  four. What each tier requires is SwiftSemblanzas' call, not Reparto's.
+  `CastParseError.invalidRole(index:value:)`. `isPrincipal` (UD32, SAG-AFTRA) is true for all but
+  `underfive` and `background`; `isMajor` is deprecated (it excludes `costar`) and
+  goes in the next major release. What each tier requires is SwiftSemblanzas' call, not Reparto's.
 - **`manifest: String?`** — path to the character's dossier
   `manifest.json`, relative to `CAST.md`'s directory (RQ-6; absolute paths
   under that directory are relativized on ingest, like `voices`). **Opaque**:

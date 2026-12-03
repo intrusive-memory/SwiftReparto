@@ -42,6 +42,18 @@ final class RoleManifestTests: XCTestCase {
       ["Lead", "Supporting", "Guest Star", "Narrator", "Co-Star", "Under-Five", "Background"])
   }
 
+  func testIsPrincipalOverEveryCase() {
+    let expected: [CastRole: Bool] = [
+      .lead: true, .supporting: true, .guest: true, .narrator: true, .costar: true,
+      .underfive: false, .background: false,
+    ]
+    XCTAssertEqual(Set(expected.keys), Set(CastRole.allCases))
+    for role in CastRole.allCases {
+      XCTAssertEqual(role.isPrincipal, expected[role], "\(role)")
+    }
+  }
+
+  @available(*, deprecated)
   func testIsMajorSplitsTheTiers() {
     XCTAssertEqual(
       CastRole.allCases.filter(\.isMajor), [.lead, .supporting, .guest, .narrator])
