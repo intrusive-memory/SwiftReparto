@@ -1,7 +1,7 @@
 ---
 type: changelog
 title: SwiftReparto — Changelog
-updated: 2026-11-15
+updated: 2026-12-03
 ---
 
 # Changelog
@@ -10,7 +10,7 @@ All notable changes to SwiftReparto are recorded here. Format is loosely
 [Keep a Changelog](https://keepachangelog.com/); versioning is
 [Semantic Versioning](https://semver.org/) once a stable line exists.
 
-## [Unreleased]
+## [0.5.0] — 2026-12-03
 
 ### Added
 
