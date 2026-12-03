@@ -96,7 +96,7 @@ public enum CastRole: String, Codable, Sendable, Equatable, Hashable, CaseIterab
   ///
   /// **Removed in this package's next major release version.** Use
   /// ``isPrincipal``, which also counts ``costar``.
-  @available(*, deprecated, renamed: "isPrincipal", message: "isPrincipal includes costar; isMajor doesn't. Check which one you mean before switching. isMajor is removed in the next major release.")
+  @available(*, deprecated, renamed: "isPrincipal", message: "isPrincipal also counts costar")
   public var isMajor: Bool {
     switch self {
     case .lead, .supporting, .guest, .narrator: return true
