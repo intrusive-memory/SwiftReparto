@@ -1,7 +1,7 @@
 ---
 type: changelog
 title: SwiftReparto — Changelog
-updated: 2026-11-15
+updated: 2026-12-03
 ---
 
 # Changelog
@@ -9,6 +9,20 @@ updated: 2026-11-15
 All notable changes to SwiftReparto are recorded here. Format is loosely
 [Keep a Changelog](https://keepachangelog.com/); versioning is
 [Semantic Versioning](https://semver.org/) once a stable line exists.
+
+## [0.5.0] — 2026-12-03
+
+### Added
+
+- **`CastRole.isPrincipal`** — SAG-AFTRA principal roles (UD32): true for
+  `lead`, `supporting`, `guest`, `narrator` and `costar`; false for `underfive`
+  and `background`. Co-star and guest star stay billing labels on principal roles.
+
+### Deprecated
+
+- **`CastRole.isMajor`** — use `isPrincipal`. Behaviour is unchanged, and the
+  semantics differ: `isMajor` excludes `costar`, `isPrincipal` includes it.
+  Removed in the next major release.
 
 ## [0.4.0] — 2026-11-15
 

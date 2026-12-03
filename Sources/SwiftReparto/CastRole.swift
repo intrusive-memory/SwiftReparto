@@ -74,11 +74,29 @@ public enum CastRole: String, Codable, Sendable, Equatable, Hashable, CaseIterab
     }
   }
 
+  /// Whether this tier is a principal role under SAG-AFTRA (decision UD32).
+  ///
+  /// `true` for ``lead``, ``supporting``, ``guest``, ``narrator`` and
+  /// ``costar``; `false` for ``underfive`` and ``background``. "Principal"
+  /// replaces the older "major" wording. Co-star and guest star are billing
+  /// labels on principal roles, not a separate non-principal tier, so
+  /// ``costar`` is principal here.
+  public var isPrincipal: Bool {
+    switch self {
+    case .lead, .supporting, .guest, .narrator, .costar: return true
+    case .underfive, .background: return false
+    }
+  }
+
   /// Whether this tier belongs in the Major half of the `CAST.md` body's
   /// planned Major / Minor split (RQ-8).
   ///
   /// `true` for ``lead``, ``supporting``, ``guest`` and ``narrator``; `false`
   /// for ``costar``, ``underfive`` and ``background``.
+  ///
+  /// **Removed in this package's next major release version.** Use
+  /// ``isPrincipal``, which also counts ``costar``.
+  @available(*, deprecated, renamed: "isPrincipal", message: "isPrincipal also counts costar")
   public var isMajor: Bool {
     switch self {
     case .lead, .supporting, .guest, .narrator: return true
