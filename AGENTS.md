@@ -21,7 +21,7 @@ no network. See [REQUIREMENTS.md](docs/complete/operation-troupe-marshal/REQUIRE
 
 ## Current version
 
-**Version string `0.5.0`** — the `v0.5.0` release, which added `CastRole.isPrincipal` (SAG-AFTRA
+**Version string `0.5.0-dev`** — development after the `v0.5.0` release, which added `CastRole.isPrincipal` (SAG-AFTRA
 principal roles, UD32) and deprecated `CastRole.isMajor`. It follows `v0.4.0` (optional per-member
 `lineCount` (RQ-26) and the front-matter `castVersion` (RQ-27), with two new `CastParseError` cases). It
 follows `v0.3.0` (optional per-member `displayName`, RQ-28) and `v0.2.1` (`canonicalName` strips
