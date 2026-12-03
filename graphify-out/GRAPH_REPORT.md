@@ -1,15 +1,15 @@
-# Graph Report - .  (2026-11-15)
+# Graph Report - .  (2026-12-03)
 
 ## Corpus Check
 - cluster-only mode — file stats not available
 
 ## Summary
-- 975 nodes · 1928 edges · 54 communities (48 shown, 6 thin omitted)
-- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 219 edges (avg confidence: 0.8)
+- 1018 nodes · 2051 edges · 49 communities (43 shown, 6 thin omitted)
+- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 223 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `046ad4a2`
+- Built from commit: `47e37adb`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -59,109 +59,104 @@
 - [[_COMMUNITY_Community 42|Community 42]]
 - [[_COMMUNITY_Community 43|Community 43]]
 - [[_COMMUNITY_Community 44|Community 44]]
-- [[_COMMUNITY_Community 45|Community 45]]
-- [[_COMMUNITY_Community 46|Community 46]]
-- [[_COMMUNITY_Community 47|Community 47]]
 - [[_COMMUNITY_Community 48|Community 48]]
-- [[_COMMUNITY_Community 49|Community 49]]
-- [[_COMMUNITY_Community 50|Community 50]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `CastMarkdownParserTests` - 47 edges
 2. `RoundTripTests` - 39 edges
 3. `CastDocumentTests` - 36 edges
 4. `ProjectCastImporter` - 33 edges
-5. `CapturingSink` - 32 edges
-6. `RoleManifestTests` - 32 edges
+5. `RoleManifestTests` - 33 edges
+6. `CapturingSink` - 32 edges
 7. `LineCountCastVersionTests` - 31 edges
 8. `YAMLCodingTests` - 30 edges
 9. `encodeYAML()` - 28 edges
 10. `ProjectCastImportTests` - 27 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `reject-invalid-role.md fixture` --references--> `CastParseError`  [INFERRED]
-  Tests/SwiftRepartoTests/Fixtures/reject-invalid-role.md → AGENTS.md
+- `reject-invalid-linecount.md fixture` --references--> `CastParseError`  [INFERRED]
+  Tests/SwiftRepartoTests/Fixtures/reject-invalid-linecount.md → AGENTS.md
 - `Fixture: reject-future-version.md` --conceptually_related_to--> `CastSchemaVersion`  [INFERRED]
   Tests/SwiftRepartoTests/Fixtures/reject-future-version.md → AGENTS.md
-- `Tests Workflow` --references--> `Fixture: confessions-CAST.md`  [EXTRACTED]
-  .github/workflows/tests.yml → Tests/SwiftRepartoTests/Fixtures/confessions-CAST.md
-- `SwiftEscribo (third cast-model copy)` --semantically_similar_to--> `CastMember`  [EXTRACTED] [semantically similar]
-  CHANGELOG.md → AGENTS.md
-- `Fixture: all-fields-CAST.md` --conceptually_related_to--> `CastMember`  [INFERRED]
-  Tests/SwiftRepartoTests/Fixtures/all-fields-CAST.md → AGENTS.md
+- `Fixture: all-fields-CAST.md` --cites--> `OPERATION TROUPE MARSHAL Execution Plan`  [AMBIGUOUS]
+  Tests/SwiftRepartoTests/Fixtures/all-fields-CAST.md → docs/complete/operation-troupe-marshal/EXECUTION_PLAN.md
+- `CLAUDE.md (symlink to AGENTS.md)` --references--> `AGENTS.md — Agent Instructions`  [EXTRACTED]
+  CLAUDE.md → AGENTS.md
+- `GEMINI.md (symlink to AGENTS.md)` --references--> `AGENTS.md — Agent Instructions`  [EXTRACTED]
+  GEMINI.md → AGENTS.md
 
 ## Import Cycles
 - None detected.
 
-## Communities (54 total, 6 thin omitted)
+## Communities (49 total, 6 thin omitted)
 
 ### Community 0 - "Encoding Container Primitives"
+Cohesion: 0.05
+Nodes (42): OutputSink, ParsableCommand, CanonicalizeCommand, CodingKeys, apply, path, errorMessage(), RepartoExitCode (+34 more)
+
+### Community 1 - "CLI Import Command Tests"
 Cohesion: 0.08
 Nodes (36): Codable, CodingKey, CodingUserInfoKey, Data, Double, Encoder, Float, Int16 (+28 more)
 
-### Community 1 - "CLI Import Command Tests"
+### Community 2 - "Markdown Parser Body Tests"
 Cohesion: 0.07
 Nodes (18): AnyCodable, Node, String, decodeYAML(), encodeYAML(), narrowingPlainScalarsToReadDialect(), CastMemberPublicAPITests, MergeTests (+10 more)
 
-### Community 2 - "Markdown Parser Body Tests"
+### Community 3 - "Cast Member Coding Tests"
 Cohesion: 0.08
 Nodes (7): CastMarkdownParserTests, CastDocument, CastParseError, StaticString, String, UInt, URL
 
-### Community 3 - "Cast Member Coding Tests"
+### Community 4 - "Project Docs and Conventions"
+Cohesion: 0.07
+Nodes (13): ConsoleOutputSink, OutputSink, Sendable, Int32, String, CastDocument, String, URL (+5 more)
+
+### Community 5 - "Round-Trip Test Corpus"
 Cohesion: 0.06
 Nodes (7): LineCountCastVersionTests, RejectionFixtureTests, TestFixture, String, CastParseError, StaticString, UInt
 
-### Community 4 - "Project Docs and Conventions"
-Cohesion: 0.08
-Nodes (6): ProjectCastImporter, FixtureIntegrityTests, ProjectCastImportTests, String, String, URL
+### Community 6 - "Project Cast Importer"
+Cohesion: 0.09
+Nodes (9): CastDocument, Int, RoleManifestTests, CastDocument, Int, Range, String, URL (+1 more)
 
-### Community 5 - "Round-Trip Test Corpus"
+### Community 7 - "YAML Dialect Coding"
 Cohesion: 0.12
 Nodes (4): RoundTripTests, CastDocument, String, URL
 
-### Community 6 - "Project Cast Importer"
+### Community 8 - "Cast Document Tests"
 Cohesion: 0.09
 Nodes (4): CastDocumentTests, Any, CastDocument, String
 
-### Community 7 - "YAML Dialect Coding"
-Cohesion: 0.09
-Nodes (6): RoleManifestTests, CastDocument, Int, Range, String, URL
-
-### Community 8 - "Cast Document Tests"
+### Community 9 - "Acceptance Gate Fixtures"
 Cohesion: 0.10
 Nodes (30): Decodable, Range, Bool, CastDocument, Error, Int, Range, String (+22 more)
 
-### Community 9 - "Acceptance Gate Fixtures"
-Cohesion: 0.10
-Nodes (29): AnyCodable (vendored), CastMember.canonicalName(_:), CastMember, CastRole enum, CharacterNameError, CastMember.extraKeys (D-8), [CastMember].merging(_:), reparto validate (+21 more)
-
 ### Community 10 - "Cast Markdown Parser"
-Cohesion: 0.25
-Nodes (5): OutputSink, CanonicalizeCLITests, CapturingSink, String, URL
+Cohesion: 0.09
+Nodes (27): Branch topology (mission → development → main), check-leaf-invariant.sh, ExitMapping / RepartoExitCode, intrusive-memory/homebrew-tap, Makefile Build Interface, ProjectCastImporter, reparto CLI Executable, RepartoExitCode (ExitMapping.swift) (+19 more)
 
 ### Community 11 - "Cast Member Identity"
 Cohesion: 0.18
-Nodes (7): errorMessage(), ImportCommand, Bool, OutputSink, String, CLITests, URL
+Nodes (16): CastMember.canonicalName(_:), CastMember.canonicalName(_:), CharacterNameError, CharacterNameError, [CastMember].merging(_:), Never Rewrite character Unless Asked (RQ-INV-4), No Inference Rule (RQ-INV-3, D-4), ProjectCastImporter (+8 more)
 
 ### Community 12 - "Cast Document Model"
 Cohesion: 0.17
-Nodes (14): CastRole, Gender, Hasher, Identifiable, AnyCodable, Bool, Decoder, Encoder (+6 more)
+Nodes (15): CastRole, Gender, Hasher, Identifiable, AnyCodable, Bool, Decoder, Encoder (+7 more)
 
 ### Community 13 - "Rejection Fixture Tests"
-Cohesion: 0.21
-Nodes (5): Any, CastMemberCodingTests, Any, CastMember, String
+Cohesion: 0.15
+Nodes (19): scripts/check-leaf-invariant.sh, Consumer Contract (REQUIREMENTS §7), Leaf Invariant (RQ-INV-1), Makefile-only Builds, RepartoCLICore Target, REQUIREMENTS.md (Operation Troupe Marshal), RQ-INV-1 Leaf Invariant, swift-argument-parser (+11 more)
 
 ### Community 14 - "AnyCodable Wrapper"
-Cohesion: 0.16
-Nodes (15): Branch topology (mission → development → main), check-leaf-invariant.sh, intrusive-memory/homebrew-tap, Makefile Build Interface, RepartoVersion.current, check-public-docs.sh, Lint Workflow, CI Workflows README (+7 more)
+Cohesion: 0.20
+Nodes (6): Any, voices, CastMemberCodingTests, Any, CastMember, String
 
-### Community 16 - "Gender Enum"
-Cohesion: 0.19
-Nodes (9): CodingKeys, model, similarityBoost, stability, ElevenLabsCastFieldsRoundTripTests, ElevenLabsSettings, CastDocument, String (+1 more)
+### Community 15 - "Parse Error Tests"
+Cohesion: 0.24
+Nodes (13): AGENTS.md — Agent Instructions, EXECUTION_PLAN.md (Operation Troupe Marshal), release.yml / Homebrew Tap Reconcile, RepartoVersion.current, SwiftReparto Changelog, Release 0.1.0 (first stable), Release 0.1.0-beta.1, OPERATION TROUPE MARSHAL Execution Plan (+5 more)
 
 ### Community 17 - "Fixture Integrity Tests"
-Cohesion: 0.12
-Nodes (18): CastParseError, Release 0.4.0, linecount-castversion-CAST.md fixture, Fixture: reject-cast-only.md, Fixture: reject-future-version.md, reject-invalid-linecount.md fixture, Fixture: reject-malformed-yaml.md, Fixture: reject-missing-character.md (+10 more)
+Cohesion: 0.19
+Nodes (9): CodingKeys, model, similarityBoost, stability, ElevenLabsCastFieldsRoundTripTests, ElevenLabsSettings, CastDocument, String (+1 more)
 
 ### Community 18 - "Console Output Sink"
 Cohesion: 0.15
@@ -172,108 +167,88 @@ Cohesion: 0.11
 Nodes (18): TestFixture, allFieldsCastMD, confessionsCastMD, confessionsProjectMD, elevenLabsVoicesCastMD, legacyUnversionedCastMD, lineCountCastVersionCastMD, preRoleManifestCastMD (+10 more)
 
 ### Community 20 - "Cast Member Merging"
-Cohesion: 0.25
-Nodes (13): CharacterNameError, Equatable, LocalizedError, CanonicalizationError, collision, CanonicalizationPlan, Collision, Failure (+5 more)
+Cohesion: 0.22
+Nodes (16): CastDocument, CastDocument.castVersion (RQ-27), CastMarkdownParser (parse/generate/write), CastMember, CastMember.extraKeys (D-8), CastMember.lineCount (RQ-26), CastParseError, Forward-compat Typed Rejection (unsupportedSchemaVersion) (+8 more)
 
 ### Community 21 - "Schema Version Handling"
 Cohesion: 0.21
 Nodes (4): AcceptanceGateTests, FrontMatterSliceError, String, URL
 
 ### Community 23 - "Import Guard Exit Mapping"
-Cohesion: 0.22
-Nodes (15): CAST.md (owned schema/file), CastDocument, CastMarkdownParser, CastSchemaVersion, First write is a normalizing write, Produciesta (consumer), RQ-INV-2 One Writer, SwiftEchada (consumer) (+7 more)
-
-### Community 24 - "Leaf Invariant Check Script"
 Cohesion: 0.13
 Nodes (3): CastParseError, CastParseErrorTests, CastParseError
 
+### Community 24 - "Leaf Invariant Check Script"
+Cohesion: 0.28
+Nodes (12): CharacterNameError, Equatable, CanonicalizationError, collision, CanonicalizationPlan, Collision, Failure, Rename (+4 more)
+
 ### Community 25 - "Reparto Version Constant"
-Cohesion: 0.21
-Nodes (9): ParsableCommand, CanonicalizeCommand, CodingKeys, apply, path, RepartoCommand, Bool, OutputSink (+1 more)
+Cohesion: 0.14
+Nodes (16): AnyCodable (vendored), CastMember.displayName (RQ-28), CastMember, CastMember.extraKeys (D-8), PROJECT.md (external file), SwiftEscribo (third cast-model copy), SwiftProyecto (non-consumer), Fixture: all-fields-CAST.md (+8 more)
 
 ### Community 26 - "Public Docs Check Script"
-Cohesion: 0.17
-Nodes (6): RepartoExitCode, directoryPath(), Int32, URL, Int32, Void
+Cohesion: 0.15
+Nodes (13): CastParseError, CastRole enum, Fixture: reject-cast-only.md, Fixture: reject-future-version.md, reject-invalid-role.md fixture, Fixture: reject-malformed-yaml.md, Fixture: reject-missing-character.md, Fixture: reject-neither.md (+5 more)
 
 ### Community 27 - "Package Manifest"
 Cohesion: 0.24
 Nodes (8): Bool, Decoder, Encoder, Int, String, T, AnyCodable, DynamicCodingKey
 
 ### Community 28 - "CLI Entry Point"
-Cohesion: 0.24
-Nodes (12): AGENTS.md — Agent Instructions, Fixture: all-fields-CAST.md, SwiftReparto Changelog, CLAUDE.md (symlink to AGENTS.md), Fixture: confessions-CAST.md, OPERATION TROUPE MARSHAL Execution Plan, GEMINI.md (symlink to AGENTS.md), OPERATION TROUPE MARSHAL Mission Brief (+4 more)
+Cohesion: 0.17
+Nodes (10): Bool, Bool, CastRole, background, costar, guest, lead, narrator (+2 more)
 
 ### Community 29 - "Library Root File"
-Cohesion: 0.21
-Nodes (11): Error, KeyedDecodingContainer, DecodingError, decodeNonNegativeInteger(), InvalidLineCountValue, InvalidRoleValue, NonNegativeIntegerField, absent (+3 more)
-
-### Community 30 - "Community 30"
-Cohesion: 0.26
-Nodes (9): CodingKeys, path, quiet, ValidateCommand, validationWarnings(), Bool, CastDocument, OutputSink (+1 more)
-
-### Community 31 - "Community 31"
 Cohesion: 0.17
 Nodes (11): String, CastParseError, invalidCastVersion, invalidLineCount, invalidRole, invalidYAML, missingCastKey, missingCharacter (+3 more)
 
-### Community 32 - "Community 32"
+### Community 30 - "Community 30"
 Cohesion: 0.29
 Nodes (8): Bool, String, Substring, CastMember, CharacterNameError, empty, forbiddenCharacter, leadingDot
 
-### Community 33 - "Community 33"
-Cohesion: 0.18
-Nodes (9): Bool, CastRole, background, costar, guest, lead, narrator, supporting (+1 more)
+### Community 31 - "Community 31"
+Cohesion: 0.31
+Nodes (11): CAST.md (owned schema/file), CastDocument, CastMarkdownParser, CastSchemaVersion, First write is a normalizing write, Produciesta (consumer), RQ-INV-2 One Writer, SwiftEchada (consumer) (+3 more)
 
-### Community 34 - "Community 34"
+### Community 32 - "Community 32"
+Cohesion: 0.18
+Nodes (11): linecount-castversion-CAST.md fixture, DocumentModelActor.extractAllCharacters() (CP-P2), SwiftCompartido, reject-invalid-linecount.md fixture, D-12 schema bump rule, D-14 no schema bump for role/manifest, D-15 no schema bump for lineCount, RP-P17 lineCount requirement (+3 more)
+
+### Community 33 - "Community 33"
 Cohesion: 0.18
 Nodes (11): CodingKeys, actor, character, displayName, gender, language, legacyVoiceDescription, lineCount (+3 more)
 
 ### Community 35 - "Community 35"
-Cohesion: 0.24
-Nodes (9): ExitMapping / RepartoExitCode, ProjectCastImporter, reparto canonicalize [--apply], reparto CLI Executable, reparto import, RepartoExitCode / ExitMapping.swift, RQ-INV-3 No Inference (D-4), Release 0.1.0 (first stable) (+1 more)
+Cohesion: 0.22
+Nodes (8): Error, LocalizedError, ImportGuardError, outputDirectoryMismatch, outputExists, String, DecodingError, translateMemberDecodingError()
 
 ### Community 36 - "Community 36"
-Cohesion: 0.20
-Nodes (9): SwiftPersonaje / SwiftDossier (consumer), A-26 SwiftDossier links Reparto (unverifiable), RECON_REPORT.md (Personaje recon), Granville CAST.md revision ambiguity, REQUIREMENTS.md (0.2.0 character record), dossier-format DOSSIER-FORMAT.md, docs/complete/operation-troupe-marshal/REQUIREMENTS.md (0.1.0 spec), voices.voxalta two-owner collision (EC-23) (+1 more)
-
-### Community 37 - "Community 37"
-Cohesion: 0.28
-Nodes (5): Sendable, CastDocument, String, URL, CastMarkdownParser
-
-### Community 38 - "Community 38"
 Cohesion: 0.31
 Nodes (6): CastMember, String, Array, CastMember, legacyCastMemberMatchKey(), normalizedCastMemberMatchKey()
 
-### Community 39 - "Community 39"
-Cohesion: 0.29
-Nodes (8): scripts/check-leaf-invariant.sh, PROJECT.md (external file), RepartoCLICore Target, RQ-INV-1 Leaf Invariant, swift-argument-parser, SwiftProyecto (non-consumer), SwiftReparto Library, Yams (YAML dependency)
-
-### Community 40 - "Community 40"
+### Community 37 - "Community 37"
 Cohesion: 0.25
 Nodes (7): CaseIterable, Hashable, Gender, female, male, nonBinary, notSpecified
 
-### Community 41 - "Community 41"
+### Community 38 - "Community 38"
 Cohesion: 0.29
 Nodes (5): CustomStringConvertible, String, TestFixtureError, notFound, URL
 
-### Community 42 - "Community 42"
-Cohesion: 0.32
-Nodes (4): ConsoleOutputSink, OutputSink, Int32, String
-
-### Community 43 - "Community 43"
+### Community 39 - "Community 39"
 Cohesion: 0.43
 Nodes (4): Bool, Int, String, CastSchemaVersion
 
-### Community 44 - "Community 44"
+### Community 40 - "Community 40"
 Cohesion: 0.33
-Nodes (5): CodingKeys, dryRun, force, output, projectPath
+Nodes (6): KeyedDecodingContainer, decodeNonNegativeInteger(), NonNegativeIntegerField, absent, invalid, value
 
-### Community 45 - "Community 45"
-Cohesion: 0.40
-Nodes (4): ImportGuardError, outputDirectoryMismatch, outputExists, String
-
-### Community 46 - "Community 46"
+### Community 41 - "Community 41"
 Cohesion: 0.83
 Nodes (3): fail(), ok(), check-leaf-invariant.sh script
+
+### Community 48 - "Community 48"
+Cohesion: 0.25
+Nodes (11): appearance Deprecated (RQ-25), CastMember.manifest, CastRole, CastRole.isMajor (deprecated), CastRole.isPrincipal, reparto validate, Release 0.2.0, v0.5.0 (isPrincipal) (+3 more)
 
 ## Ambiguous Edges - Review These
 - `Fixture: all-fields-CAST.md` → `OPERATION TROUPE MARSHAL Execution Plan`  [AMBIGUOUS]
@@ -282,7 +257,7 @@ Nodes (3): fail(), ok(), check-leaf-invariant.sh script
   RECON_REPORT.md · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **145 isolated node(s):** `Int32`, `outputExists`, `outputDirectoryMismatch`, `projectPath`, `output` (+140 more)
+- **146 isolated node(s):** `Int32`, `outputExists`, `outputDirectoryMismatch`, `projectPath`, `output` (+141 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -293,13 +268,13 @@ _Questions this graph is uniquely positioned to answer:_
   _Edge tagged AMBIGUOUS (relation: cites) - confidence is low._
 - **What is the exact relationship between `SwiftPersonaje / SwiftDossier (consumer)` and `A-26 SwiftDossier links Reparto (unverifiable)`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **Why does `Data` connect `Encoding Container Primitives` to `CLI Import Command Tests`, `Markdown Parser Body Tests`, `Project Docs and Conventions`, `Round-Trip Test Corpus`, `Project Cast Importer`, `Community 42`, `Rejection Fixture Tests`, `Schema Version Handling`, `Package Manifest`?**
-  _High betweenness centrality (0.087) - this node is a cross-community bridge._
-- **Why does `CastMarkdownParserTests` connect `Markdown Parser Body Tests` to `CLI Import Command Tests`?**
-  _High betweenness centrality (0.077) - this node is a cross-community bridge._
-- **Why does `AnyCodable` connect `Package Manifest` to `Encoding Container Primitives`, `Cast Member Merging`, `Community 37`?**
-  _High betweenness centrality (0.067) - this node is a cross-community bridge._
+- **Why does `CastMarkdownParserTests` connect `Cast Member Coding Tests` to `Markdown Parser Body Tests`?**
+  _High betweenness centrality (0.088) - this node is a cross-community bridge._
+- **Why does `RoleManifestTests` connect `Project Cast Importer` to `Markdown Parser Body Tests`?**
+  _High betweenness centrality (0.080) - this node is a cross-community bridge._
+- **Why does `Data` connect `CLI Import Command Tests` to `Markdown Parser Body Tests`, `Cast Member Coding Tests`, `Project Docs and Conventions`, `Community 34`, `YAML Dialect Coding`, `Cast Document Tests`, `AnyCodable Wrapper`, `Schema Version Handling`, `Package Manifest`?**
+  _High betweenness centrality (0.076) - this node is a cross-community bridge._
 - **Are the 29 inferred relationships involving `ProjectCastImporter` (e.g. with `.run()` and `.testImportedFrontMatterMatchesThePinnedCastFixturesFrontMatter()`) actually correct?**
   _`ProjectCastImporter` has 29 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 15 inferred relationships involving `CapturingSink` (e.g. with `.testCanonicalizeApplyNormalizesEvenWithNoRenames()` and `.testCanonicalizeApplyRenamesAndWrites()`) actually correct?**
-  _`CapturingSink` has 15 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `Int32`, `outputExists`, `outputDirectoryMismatch` to the rest of the system?**
+  _153 weakly-connected nodes found - possible documentation gaps or missing edges._
