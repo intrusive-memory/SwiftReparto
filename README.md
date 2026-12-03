@@ -102,10 +102,10 @@ is maintained).
 ### The library, via Swift Package Manager
 
 ```swift
-.package(url: "https://github.com/intrusive-memory/SwiftReparto.git", from: "0.4.0")
+.package(url: "https://github.com/intrusive-memory/SwiftReparto.git", from: "0.5.0")
 ```
 
-(The git tag is `v0.4.0`. SwiftPM takes the unprefixed semver and resolves
+(The git tag is `v0.5.0`. SwiftPM takes the unprefixed semver and resolves
 the `v`-prefixed tag itself.)
 
 Then depend on the `SwiftReparto` product in the target that reads or writes
@@ -115,7 +115,7 @@ carries no CLI dependency.
 ### The `reparto` binary, via `gh release download`
 
 ```sh
-gh release download v0.4.0 \
+gh release download v0.5.0 \
   --repo intrusive-memory/SwiftReparto \
   --pattern 'reparto-*-arm64-macos.tar.gz'
 tar xzf reparto-*-arm64-macos.tar.gz
